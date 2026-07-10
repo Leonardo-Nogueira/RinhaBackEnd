@@ -1,0 +1,14 @@
+# Stage 1: Build the native binary using GraalVM
+FROM container-registry.oracle.com/graalvm/native-image:21 AS build
+RUN microdnf install -y maven
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn -Pnative native:compile -DskipTests
+
+# Stage 2: Run the native binary using distroless
+FROM gcr.io/distroless/cc-debian12
+WORKDIR /app
+COPY --from=build /app/target/rinha rinha-app
+EXPOSE 8080
+ENTRYPOINT ["./rinha-app"]

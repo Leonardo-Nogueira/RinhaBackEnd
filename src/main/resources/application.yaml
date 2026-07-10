@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: rinha
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:rinha}
+    username: ${DB_USER:rinha}
+    password: ${DB_PASS:rinha}
+    pool:
+      initial-size: 20
+      max-size: 45
+  sql:
+    init:
+      mode: never
+
+processors:
+  default:
+    url: ${PROCESSOR_DEFAULT_URL:http://localhost:8001}
+  fallback:
+    url: ${PROCESSOR_FALLBACK_URL:http://localhost:8002}
